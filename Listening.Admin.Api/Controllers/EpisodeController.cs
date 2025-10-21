@@ -12,7 +12,6 @@ using Listening.Infrastructure.Extensions;
 using Listening.Infrastructure.Options;
 using Listening.Infrastructure.Repository;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
