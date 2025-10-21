@@ -45,7 +45,7 @@ namespace Listening.Infrastructure.Extensions
 
            
 
-            // 确定表名
+            // get table name
             var entityMetadata = dbContext.Model.FindEntityType(entityType);
             if (entityMetadata == null) return query;
 
@@ -54,7 +54,7 @@ namespace Listening.Infrastructure.Extensions
             var dbName = dbContext.Database.GetDbConnection().Database;
             var fullTableName = $"{dbName}.{schema}.{tableName}".ToLowerInvariant();
 
-            // 获取用户权限
+            // get data permissions
             var tablePermissions = (httpContext.Items["RowDataPermission"] as List<RowPermissionList> ?? new List<RowPermissionList>())
                 .Where(p => string.Equals(p.FullTableName, fullTableName, StringComparison.OrdinalIgnoreCase))
                 .ToList();
