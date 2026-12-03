@@ -8,8 +8,8 @@ using System.Threading.Tasks;
 
 namespace Listening.Api.Helpers
 {
-  
-    public class MemoryCacheHelper 
+
+    public class MemoryCacheHelper
     {
         private readonly IMemoryCache memoryCache;
         public MemoryCacheHelper(IMemoryCache memoryCache)
@@ -56,7 +56,7 @@ namespace Listening.Api.Helpers
             return result;
         }
 
-        public async Task<TResult?> GetOrCreateAsync<TResult>(string cacheKey, Func<ICacheEntry, Task<TResult?>> valueFactory, int baseExpireSeconds = 60)
+        public async Task<TResult?> GetOrCreateAsync<TResult>(string cacheKey, Func<ICacheEntry, Task<TResult?>> valueFactory, int baseExpireSeconds = 60 * 60 * 24)
         {
             ValidateValueType<TResult>();
             if (!memoryCache.TryGetValue(cacheKey, out TResult result))
