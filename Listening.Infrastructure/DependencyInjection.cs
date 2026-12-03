@@ -29,7 +29,10 @@ namespace Listening.Infrastructure
 
             services.AddScoped<AppDbContext>();
             //special
-            services.AddHttpClient<ApiClientHelper>();
+            services.AddHttpClient<ApiClientHelper>(client =>
+            {
+                client.Timeout = TimeSpan.FromSeconds(30);
+            });
             services.AddScoped<IAlbumRepository, AlbumRepository>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
             services.AddScoped<IKindRepository, KindRepository>();

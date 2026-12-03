@@ -19,11 +19,11 @@ public class CustomDataPermissionMiddleware(
     {
         try
         {
-            if (AppHelper.ReadAppSettingsSection<bool>("Enable:DataPermission")==false)
+            if (AppHelper.ReadAppSettingsSection<bool>("Enable:DataPermission") == false)
             {
                 await next(context);
                 return;
-            }  
+            }
             if (context == null) throw new ArgumentNullException(nameof(context));
             var rolIdstr = context?.User.FindFirstValue("RoleIds");
             if (string.IsNullOrEmpty(rolIdstr))
@@ -44,7 +44,7 @@ public class CustomDataPermissionMiddleware(
                     {
                         return await permissionHelper.QueryDataPermissionBlackList(Convert.ToInt64(roleId));
 
-                    }, 5 * 60);
+                    }, 24 * 60 * 60);
                     if (dataPermissionBlackList != null)
                     {
                         if (dataPermissionBlackList.RowPermissions != null && dataPermissionBlackList.RowPermissions.Count > 0)
