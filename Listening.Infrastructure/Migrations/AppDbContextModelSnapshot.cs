@@ -250,6 +250,27 @@ namespace Listening.Infrastructure.Migrations
 
                     b.ToTable("T_Kind", (string)null);
                 });
+
+            modelBuilder.Entity("Listening.Domain.Entities.UserFavorite", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTimeOffset?>("CreateDateTime")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<long>("EpisodeId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("T_UserFavorite", (string)null);
+                });
 #pragma warning restore 612, 618
         }
     }
