@@ -27,7 +27,7 @@ namespace Listening.Api
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();
-                app.Urls.Add($"http://*:5001");
+                //  app.Urls.Add($"http://*:5001");
             }
             /*   else
                {
@@ -36,8 +36,10 @@ namespace Listening.Api
 
                }*/
 
-            app.MapGet("/", [AllowAnonymous]()  => "Hello from User Listen!");
-         //   app.UseHttpsRedirection();
+            app.MapGet("/", [AllowAnonymous] () => "Hello from User Listen!");
+            //   app.UseHttpsRedirection();
+
+            app.UseAuthentication();
 
             app.UseAuthorization();
 

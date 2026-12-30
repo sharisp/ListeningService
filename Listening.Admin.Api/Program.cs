@@ -1,3 +1,4 @@
+using CSRedis;
 using Listening.Admin.Api.Middlewares;
 using Listening.Infrastructure;
 using Listening.Infrastructure.Extensions;
@@ -14,8 +15,14 @@ namespace Listening.Admin.Api
             builder.Services.AddCommonApiCollection(builder.Configuration);
             // Add services to the container.
             builder.Services.AddInfrastructure(builder.Configuration);
-            builder.Services.AddScoped<PermissionCheckHelper>();
+          
+            #region ×¢Èëredis
+            string redisConnectionString = builder.Configuration["RedisConnection"];
+            CSRedisClient cSRedisClient = new CSRedisClient(redisConnectionString);
+            RedisHelper.Initialization(cSRedisClient);
 
+            builder.Services.AddScoped<PermissionCheckHelper>();
+            #endregion
             var app = builder.Build();
             QueryablePermissionExtensions.Configure(app.Services.GetRequiredService<IHttpContextAccessor>());
             app.UseRouting();

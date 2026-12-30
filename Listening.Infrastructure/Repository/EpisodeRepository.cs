@@ -24,9 +24,13 @@ namespace Listening.Infrastructure.Repository
 
             return query;
         }
+        public async Task<List<Episode>> GetByIds(List<long> ids)
+        {
+            return await dbContext.Episodes.Where(t => ids.Contains(t.Id)).ToListAsync();
+        }
         public void Add(Episode model)
         {
-           dbContext.Episodes.Add(model);
+            dbContext.Episodes.Add(model);
         }
 
         public async Task<List<Episode>> GetAllByAlumIdAsync(long albumId)

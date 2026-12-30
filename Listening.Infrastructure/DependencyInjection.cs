@@ -21,11 +21,7 @@ namespace Listening.Infrastructure
 
             services.AddInfrastructureKernelCollection(configuration);
             services.AddDomainCollection(configuration);
-            #region 注入redis
-            string redisConnectionString = configuration["RedisConnection"];
-            CSRedisClient cSRedisClient = new CSRedisClient(redisConnectionString);
-            RedisHelper.Initialization(cSRedisClient);
-            #endregion
+           
 
             services.AddScoped<AppDbContext>();
             //special
@@ -38,6 +34,7 @@ namespace Listening.Infrastructure
             services.AddScoped<IKindRepository, KindRepository>();
             services.AddScoped<IEpisodeRepository, EpisodeRepository>();
 
+            services.AddScoped<IUserFavoriteRepository, UserFavoriteRepository>();
 
 
 

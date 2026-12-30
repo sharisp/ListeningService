@@ -7,12 +7,11 @@ using System.Threading.Tasks;
 
 namespace Listening.Domain.Interfaces
 {
-    public interface IKindRepository
+    public interface IUserFavoriteRepository
     {
-       // IQueryable<Kind> Query();
-        void Add(Kind model);
-        Task<List<Kind>> GetAllAsync();
-        Task<Kind?> GetByIdAsync(long id);
-        Task<int> GetMaxSequenceNumberAsync();
+        void Add(UserFavorite model);
+        Task<List<UserFavorite>> GetFavoritesByUidAsync(long userId);
+        Task<UserFavorite?> FindUserFavoriteAsync(long userId,long episodeId);
+        void Remove(long id);
     }
 }

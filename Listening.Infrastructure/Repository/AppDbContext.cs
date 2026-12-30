@@ -27,5 +27,6 @@ namespace Listening.Infrastructure.Repository
         public DbSet<Category> Categories { get; set; }
         public DbSet<Kind> Kinds { get; set; }
         public DbSet<Album> Albums { get; set; }
+        public DbSet<UserFavorite> UserFavorites { get; set; }
     }
 }

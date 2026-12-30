@@ -17,7 +17,7 @@ namespace Listening.Domain
             services.AddScoped<KindDomainService>();
             services.AddScoped<CategoryDomainService>();
             services.AddScoped<AlbumDomainService>();
-
+            services.AddScoped<UserFavoriteDomainService>();
             return services;
         }
     }

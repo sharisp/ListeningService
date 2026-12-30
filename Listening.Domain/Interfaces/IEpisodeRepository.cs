@@ -12,7 +12,10 @@ namespace Listening.Domain.Interfaces
         IQueryable<Episode> Query();
         void Add(Episode model);
         Task<List<Episode>> GetAllByAlumIdAsync(long albumId);
+
+        Task<List<Episode>> GetByIds(List<long> ids);
         Task<Episode?> GetByIdAsync(long id);
+
         Task<int> GetMaxSequenceNumberAsync(long albumId);
     }
 }
